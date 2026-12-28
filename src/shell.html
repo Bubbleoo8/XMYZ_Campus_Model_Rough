@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>文园路 75 号 · 厦门一中校园漫游</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14211d">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="@@ICON@@">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<canvas id="world" tabindex="0" aria-label="三维校园。拖动视角，使用方向键或 WASD 移动，按问号查看操作。"></canvas>
+<div id="curtain"></div>
+<div id="hud">
+<div class="shade"></div>
+<header>
+<button class="brand" data-do="home" title="回到中庭">
+ <img class="crest" src="@@ICON@@" alt="">
+ <span><b>福建省厦门第一中学</b><small>思明校区 <i></i> 高中部</small></span>
+</button>
+<div class="toolbar">
+ <div class="clock glass" id="clock"></div>
+ <button class="glass pill" id="state" data-do="state"><i data-i="flag"></i><span id="eventName">日常</span><i data-i="chevron"></i></button>
+ <button class="glass round" data-do="options" title="画质与设置" aria-label="画质与设置"><i data-i="sliders"></i></button>
+ <button class="glass round wide" data-do="full" title="全屏 F" aria-label="全屏"><i data-i="full"></i></button>
+ <button class="glass round wide" data-do="help" title="操作帮助 ?" aria-label="操作帮助"><i data-i="help"></i></button>
+</div>
+</header>
+<div id="popover" class="paper" hidden></div>
+<div id="location">
+ <div class="where"><button data-do="places" class="small-link"><em id="count">01</em><span id="category"></span><i data-i="chevron"></i></button><button class="floor-link" data-do="floors" id="floors" title="恪勤与弘毅楼层 L"><i data-i="floors"></i><span id="floorLbl">楼层</span></button><button data-do="compare" id="compare" hidden><i data-i="images"></i>实景对照</button></div>
+ <h1 id="title">恪勤 · 弘毅中庭</h1>
+ <p id="note">二楼连廊望向经典台阶</p>
+ <div class="steps">
+  <button class="glass round" data-do="prev" aria-label="上个地点" title="上个地点 ["><i data-i="left"></i></button>
+  <button class="glass round" data-do="next" aria-label="下个地点" title="下个地点 ]"><i data-i="right"></i></button>
+  <button class="return" data-do="reset" title="回到当前地点 R"><i data-i="return"></i>回到原位</button>
+ </div>
+</div>
+<div id="navigation">
+ <div id="hint"></div>
+ <nav class="glass" aria-label="漫游操作">
+  <button data-do="places" title="地点 P"><i data-i="pin"></i>地点</button>
+  <button data-do="tours" title="自动导览 T"><i data-i="route"></i>导览</button>
+  <button data-do="map" title="校园地图 M"><i data-i="map"></i>地图</button>
+  <hr>
+  <button data-mode="walk" title="第一人称步行 1"><i data-i="walk"></i>步行</button>
+  <button data-mode="fly" title="自由飞行 2"><i data-i="fly"></i>飞行</button>
+  <button data-mode="orbit" title="围绕校园旋转 3"><i data-i="orbit"></i>鸟瞰</button>
+  <hr>
+  <button data-do="photo" title="保存画面 K"><i data-i="camera"></i>拍照</button>
+ </nav>
+</div>
+<button id="mappeek" class="glass" data-do="map" title="打开校园地图 M" aria-label="校园地图">
+ <span class="tilemap"><img src="@@MAP@@" alt=""><span class="you"></span></span>
+ <span class="direction">N<i data-i="arrow"></i></span><span class="mapopen"><i data-i="expand"></i></span>
+</button>
+<div id="pad" aria-label="拖动控制方向"><span id="stick"></span></div>
+<div id="lift"><button data-do="rise"><i data-i="up"></i></button><button data-do="drop"><i data-i="down"></i></button></div>
+<div id="player" class="glass" hidden>
+ <button data-do="pause" class="primary" title="暂停或播放 空格" aria-label="暂停或播放"></button>
+ <div class="timeline"><div><b id="playtitle"></b><span id="elapsed"></span></div><input type="range" id="seek" min="0" max="10000" step="1" value="0" aria-label="进度"></div>
+ <button data-do="speed" id="speed">1×</button>
+ <button data-do="take" class="take"><i data-i="walk"></i>接管</button>
+ <button data-do="stop" title="退出导览" aria-label="退出导览"><i data-i="x"></i></button>
+</div>
+</div>
+<button id="showui" class="glass round" data-do="show" title="显示操作栏 H" hidden><i data-i="eye"></i></button>
+<div id="tint" hidden data-do="close"></div>
+<aside id="panel" class="paper" hidden aria-label="导览面板" role="dialog" aria-modal="true"></aside>
+<div id="comparison" class="paper" hidden></div>
+<div id="toast" role="status"></div>
+<div id="start">
+ <div class="cover"></div>
+ <section>
+ <img src="@@ICON@@" alt="" width="76" height="76"><small>厦门一中　·　思明校区</small>
+ <h2>文园路 75 号</h2><p id="loading">正在构建校园</p>
+ <div class="bar"><span></span></div>
+ </section>
+</div>
+<script>window.__media=@@MEDIA@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
